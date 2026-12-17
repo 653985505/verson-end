@@ -132,7 +132,7 @@ private struct AlipayHomeView: View {
     private var header: some View {
         VStack(spacing: 9) {
             HStack(spacing: 8) {
-                Button { showToast() } label: {
+                Button { showToast("此入口仅作界面展示") } label: {
                     VStack(alignment: .leading, spacing: 0) {
                         Label("济南", systemImage: "chevron.down")
                             .font(.system(size: 14, weight: .semibold))
@@ -166,7 +166,7 @@ private struct AlipayHomeView: View {
                     .background(.white, in: Capsule())
                 }
                 .accessibilityLabel("搜索山东财经大学阳光跑")
-                Button { showToast() } label: {
+                Button { showToast("此入口仅作界面展示") } label: {
                     Image(systemName: "plus")
                         .font(.system(size: 17, weight: .medium))
                         .foregroundStyle(.white)
@@ -188,7 +188,7 @@ private struct AlipayHomeView: View {
     }
 
     private func quickItem(_ label: String, _ icon: String) -> some View {
-        Button { showToast() } label: {
+        Button { showToast("此入口仅作界面展示") } label: {
             VStack(spacing: 3) {
                 Image(systemName: icon).font(.system(size: 29, weight: .light)).frame(height: 33)
                 Text(label).font(.system(size: 13))
@@ -202,7 +202,7 @@ private struct AlipayHomeView: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 5), spacing: 10) {
             ForEach(Array(applications.enumerated()), id: \.offset) { _, item in
                 AppIconButton(name: item.0, label: item.1, isHuabei: item.0 == "huabei") {
-                    item.0 == "more" ? openSearch() : showToast()
+                    item.0 == "more" ? openSearch() : showToast("此入口仅作界面展示")
                 }
             }
         }
@@ -232,7 +232,7 @@ private struct AlipayHomeView: View {
             HStack(spacing: 0) {
                 ForEach(Array(common.enumerated()), id: \.offset) { _, item in
                     AppIconButton(name: "common-\(item.0)", label: item.1, imageSize: 48) {
-                        item.0 == "school" ? search("山东财经大学阳光跑") : showToast()
+                        item.0 == "school" ? search("山东财经大学阳光跑") : showToast("此入口仅作界面展示")
                     }
                 }
             }
@@ -260,7 +260,7 @@ private struct AlipayHomeView: View {
     }
 
     private func message(_ title: String, _ subtitle: String, _ time: String, _ icon: String) -> some View {
-        Button { showToast() } label: {
+        Button { showToast("此入口仅作界面展示") } label: {
             HStack(spacing: 7) {
                 Image(systemName: icon)
                     .foregroundStyle(.white)
@@ -299,7 +299,7 @@ private struct AlipayHomeView: View {
     }
 
     private func bottomItem(_ title: String, _ icon: String, _ active: Bool) -> some View {
-        Button { showToast() } label: {
+        Button { showToast("此入口仅作界面展示") } label: {
             VStack(spacing: 1) {
                 Image(systemName: icon).font(.system(size: 23))
                 Text(title).font(.system(size: 10))
@@ -503,79 +503,97 @@ private struct AlipayResultsView: View {
     var body: some View {
         VStack(spacing: 0) {
             AlipaySearchHeader(query: $query, onBack: onBack, onSearch: onSearch, resultMode: true)
-            HStack(spacing: 0) {
-                ForEach(Array(categories.enumerated()), id: \.offset) { index, item in
-                    Button { index == 0 ? () : showToast() } label: {
-                        VStack(spacing: 3) {
-                            Image(systemName: item.1).font(.system(size: 19))
-                            Text(item.0).font(.system(size: 12))
-                            Rectangle().fill(index == 0 ? Color.blue : .clear).frame(height: 3).padding(.top, 3)
-                        }
-                        .foregroundStyle(index == 0 ? Color(red: 0.05, green: 0.46, blue: 0.85) : .primary)
-                        .frame(maxWidth: .infinity)
-                    }
-                }
-            }
-            .padding(.vertical, 4)
-            .background(Color(red: 0.9, green: 0.94, blue: 0.98))
+            categoryBar
             ScrollView {
                 VStack(spacing: 8) {
-                    VStack(alignment: .leading, spacing: 9) {
-                        Label("服务", systemImage: "chevron.right").font(.system(size: 15, weight: .semibold))
-                        Divider()
-                        Button(action: openService) {
-                            HStack(alignment: .top, spacing: 10) {
-                                Text("校").font(.system(size: 20)).foregroundStyle(.gray.opacity(0.3))
-                                    .frame(width: 48, height: 48).background(Color.gray.opacity(0.08), in: Circle())
-                                VStack(alignment: .leading, spacing: 5) {
-                                    HStack(spacing: 4) {
-                                        Text("山东财经大学阳光跑").font(.system(size: 16, weight: .semibold))
-                                        Text("经常使用").font(.system(size: 9)).foregroundStyle(.gray)
-                                            .padding(2).overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.gray.opacity(0.4)))
-                                    }
-                                    Text("为学校新增阳光跑小程序，帮助学校提供一个数…")
-                                        .font(.system(size: 12)).foregroundStyle(.gray).lineLimit(1)
-                                    HStack {
-                                        Text("山东宝利坤体育科技有限公司").font(.system(size: 10)).foregroundStyle(.gray)
-                                        Spacer()
-                                        Text("1万+人最近使用").font(.system(size: 10)).foregroundStyle(Color(red: 0.1, green: 0.5, blue: 0.8))
-                                    }
-                                }
-                            }
-                            .foregroundStyle(.primary)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("山东财经大学阳光跑服务")
-                    }
-                    .padding(9)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 9))
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("大家都在搜").font(.system(size: 15, weight: .semibold))
-                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
-                            ForEach(suggestions, id: \.self) { item in
-                                Button { selectSearch(item) } label: {
-                                    Text(item).font(.system(size: 12)).frame(maxWidth: .infinity, alignment: .leading)
-                                        .padding(.horizontal, 10).padding(.vertical, 8)
-                                        .background(Color(red: 0.94, green: 0.96, blue: 0.98))
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-                    .padding(9)
-                    .background(.white, in: RoundedRectangle(cornerRadius: 9))
+                    serviceCard
+                    peopleSearch
                 }
                 .padding(8)
             }
         }
         .background(Color(red: 0.93, green: 0.95, blue: 0.97))
         .overlay(alignment: .bottomTrailing) {
-            Button { showToast() } label: {
+            Button { showToast("此入口仅作界面展示") } label: {
                 Image(systemName: "list.clipboard").font(.system(size: 23)).foregroundStyle(Color(red: 0.05, green: 0.5, blue: 0.75))
                     .frame(width: 43, height: 43).background(.white, in: Circle()).shadow(radius: 3)
             }
             .padding(.trailing, 22).padding(.bottom, 110)
         }
+    }
+
+    private var categoryBar: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(categories.enumerated()), id: \.offset) { index, item in
+                Button {
+                    if index != 0 { showToast("此入口仅作界面展示") }
+                } label: {
+                    VStack(spacing: 3) {
+                        Image(systemName: item.1).font(.system(size: 19))
+                        Text(item.0).font(.system(size: 12))
+                        Rectangle().fill(index == 0 ? Color.blue : Color.clear).frame(height: 3).padding(.top, 3)
+                    }
+                    .foregroundStyle(index == 0 ? Color(red: 0.05, green: 0.46, blue: 0.85) : Color.primary)
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
+        .padding(.vertical, 4)
+        .background(Color(red: 0.9, green: 0.94, blue: 0.98))
+    }
+
+    private var serviceCard: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Label("服务", systemImage: "chevron.right").font(.system(size: 15, weight: .semibold))
+            Divider()
+            Button(action: openService) {
+                HStack(alignment: .top, spacing: 10) {
+                    Text("校").font(.system(size: 20)).foregroundStyle(.gray.opacity(0.3))
+                        .frame(width: 48, height: 48).background(Color.gray.opacity(0.08), in: Circle())
+                    serviceDetails
+                }
+                .foregroundStyle(.primary)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("山东财经大学阳光跑服务")
+        }
+        .padding(9)
+        .background(.white, in: RoundedRectangle(cornerRadius: 9))
+    }
+
+    private var serviceDetails: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 4) {
+                Text("山东财经大学阳光跑").font(.system(size: 16, weight: .semibold))
+                Text("经常使用").font(.system(size: 9)).foregroundStyle(.gray)
+                    .padding(2).overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.gray.opacity(0.4)))
+            }
+            Text("为学校新增阳光跑小程序，帮助学校提供一个数…")
+                .font(.system(size: 12)).foregroundStyle(.gray).lineLimit(1)
+            HStack {
+                Text("山东宝利坤体育科技有限公司").font(.system(size: 10)).foregroundStyle(.gray)
+                Spacer()
+                Text("1万+人最近使用").font(.system(size: 10)).foregroundStyle(Color(red: 0.1, green: 0.5, blue: 0.8))
+            }
+        }
+    }
+
+    private var peopleSearch: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("大家都在搜").font(.system(size: 15, weight: .semibold))
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
+                ForEach(suggestions, id: \.self) { item in
+                    Button { selectSearch(item) } label: {
+                        Text(item).font(.system(size: 12)).frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 10).padding(.vertical, 8)
+                            .background(Color(red: 0.94, green: 0.96, blue: 0.98))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .padding(9)
+        .background(.white, in: RoundedRectangle(cornerRadius: 9))
     }
 }
 
